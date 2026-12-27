@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Gestor de Gastos</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header class="encabezado">
+        <h1>Mi Gestor de Gastos</h1>
+        <div class="tarjeta-total">
+            <span>Total Gastado:</span>
+            <strong id="total-gastado">$ 0</strong>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Columna 1: Formulario -->
+        <section class="tarjeta">
+            <h2>Nuevo Gasto</h2>
+            <form class="formulario-gasto" id="form-gasto">
+                <input type="text" id="descripcion" placeholder="Descripción (ej. Almuerzo)" required>
+                <input type="number" id="monto" placeholder="Monto" step="0.01" required>
+                <select id="categoria">
+                    <option value="1">Comida</option>
+                    <option value="2">Transporte</option>
+                    <option value="3">Ropa</option>
+                    <option value="4">Entretenimiento</option>
+                    <option value="5">Otros</option>
+                </select>
+                <input type="date" id="fecha" required>
+                <button type="submit">Agregar Gasto</button>
+            </form>
+        </section>
+
+        <!-- Columna 2: Historial vacío esperando datos de JS -->
+        <section class="tarjeta">
+            <h2>Historial de Gastos</h2>
+            <div class="lista-gastos" id="lista-gastos"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

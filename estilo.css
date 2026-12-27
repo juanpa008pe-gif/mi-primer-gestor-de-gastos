@@ -1,0 +1,187 @@
+/* 1. Variables de color (cambia estos valores para probar otros temas) */
+:root {
+    --fondo-pagina: #f1f5f9;
+    --fondo-tarjeta: #ffffff;
+    --color-principal: #10b981;      /* Verde esmeralda */
+    --color-principal-hover: #059669;
+    --color-peligro: #ef4444;        /* Rojo para botón eliminar */
+    --texto-oscuro: #0f172a;
+    --texto-gris: #64748b;
+    --borde: #e2e8f0;
+}
+
+/* 2. Reseteo básico para controlar tamaños sin errores */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fondo-pagina);
+    color: var(--texto-oscuro);
+    line-height: 1.5;
+    padding: 20px;
+}
+
+/* 3. Encabezado y tarjeta de total */
+.encabezado {
+    max-width: 1000px;
+    margin: 0 auto 24px auto;
+    background-color: var(--fondo-tarjeta);
+    padding: 20px 24px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.encabezado h1 {
+    font-size: 1.5rem;
+    color: var(--texto-oscuro);
+}
+
+.tarjeta-total {
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: #065f46;
+    font-size: 1.1rem;
+}
+
+/* 4. Contenedor principal en 2 columnas */
+.contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Formulario más angosto, historial más ancho */
+    gap: 24px;
+    align-items: start;
+}
+
+/* 5. Estilo general de tarjetas */
+.tarjeta {
+    background-color: var(--fondo-tarjeta);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta h2 {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--borde);
+}
+
+/* 6. Formulario e inputs */
+.formulario-gasto {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.formulario-gasto input,
+.formulario-gasto select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.formulario-gasto input:focus,
+.formulario-gasto select:focus {
+    outline: none;
+    border-color: var(--color-principal);
+}
+
+.formulario-gasto button {
+    padding: 12px;
+    background-color: var(--color-principal);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.formulario-gasto button:hover {
+    background-color: var(--color-principal-hover);
+}
+
+/* 7. Lista de gastos */
+.lista-gastos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-gasto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background-color: #f8fafc;
+}
+
+.item-gasto h3 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #cf7a53;
+    color: #0369a1;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-right: 8px;
+}
+
+.item-gasto small {
+    color: var(--texto-gris);
+}
+
+.acciones-gasto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-eliminar {
+    background-color: #fee2e2;
+    color: var(--color-peligro);
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-eliminar:hover {
+    background-color: var(--color-peligro);
+    color: white;
+}
+
+/* 8. Diseño adaptable para celulares */
+@media (max-width: 768px) {
+    .contenedor {
+        grid-template-columns: 1fr; /* Una sola columna en pantallas pequeñas */
+    }
+}
